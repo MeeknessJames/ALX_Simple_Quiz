@@ -1,17 +1,23 @@
-function checkAnswer() {
-    const correctAnswer = "4";
-    const selectedOption = document.querySelector('input[name="quiz"]:checked');
+document.addEventListener('DOMContentLoaded', function() {
 
-    if (selectedOption) {
-        const userAnswer = selectedOption.value;
-        const feedback = document.getElementById("feedback");
+    function checkAnswer() {
+        const correctAnswer = "4";
+        const selectedRadio = document.querySelector('input[name="quiz"]:checked');
+        const feedbackElement = document.getElementById('feedback');
 
-        if (userAnswer === correctAnswer) {
-            feedback.textContent = "Correct! Well done.";
+        if (selectedRadio) {
+            const userAnswer = selectedRadio.value;
+
+            if (userAnswer === correctAnswer) {
+                feedbackElement.textContent = "Correct! Well done.";
+            } else {
+                feedbackElement.textContent = "That's incorrect. Try again!";
+            }
         } else {
-            feedback.textContent = "That's incorrect. Try again!";
+            feedbackElement.textContent = "Please select an answer.";
         }
     }
-}
 
-document.getElementById("submit-answer").addEventListener("click", checkAnswer);
+    const submitButton = document.getElementById('submit-answer');
+    submitButton.addEventListener('click', checkAnswer);
+});
